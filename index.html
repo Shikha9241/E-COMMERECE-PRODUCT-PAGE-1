@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men's Fashion and Lifestyle</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+<!-- ====== LOADING SCREEN ====== -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">Men's Fashion and Lifestyle</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showPage('home')">Men's Fashion and Lifestyle</a>
+
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#" class="nav-link active" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" class="nav-link" onclick="showPage('shop')">Shop</a></li>
+      <li><a href="#" class="nav-link" onclick="scrollToSection('categories')">Categories</a></li>
+      <li><a href="#" class="nav-link" onclick="scrollToSection('about')">About</a></li>
+      <li><a href="#" class="nav-link" onclick="scrollToSection('contact')">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="darkToggle" title="Toggle Dark Mode">
+        <i data-feather="moon"></i>
+      </button>
+      <button class="icon-btn wishlist-btn" onclick="showPage('wishlist')" title="Wishlist">
+        <i data-feather="heart"></i>
+        <span class="badge" id="wishlistCount">0</span>
+      </button>
+      <button class="icon-btn cart-btn" onclick="showPage('cart')" title="Cart">
+        <i data-feather="shopping-bag"></i>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('loginModal')">Login</button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== HOME PAGE ====== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-shape shape1"></div>
+      <div class="hero-shape shape2"></div>
+      <div class="hero-shape shape3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-tag">New Collection 2026</span>
+      <h1 class="hero-title">Elevate Your<br/><em>Everyday</em> Style</h1>
+      <p class="hero-sub">Discover curated premium essentials — from wardrobe staples to statement pieces. Crafted for those who appreciate quality.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="showPage('shop')">Shop Now <i data-feather="arrow-right"></i></button>
+        <button class="btn btn-ghost btn-lg" onclick="scrollToSection('featured')">Explore Collection</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>12K+</strong><span>Products</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>99%</strong><span>Satisfaction</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>50+</strong><span>Brands</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Featured Product" />
+        </div>
+        <div class="hero-card-label">
+          <span>Trending Now</span>
+          <strong>Premium Watch</strong>
+          <span class="price">₹12,999</span>
+        </div>
+      </div>
+      <div class="hero-badge bounce">🔥 Hot Deal</div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-item"><i data-feather="truck"></i><span>Free Shipping over ₹999</span></div>
+      <div class="trust-item"><i data-feather="refresh-cw"></i><span>10-Day Returns</span></div>
+      <div class="trust-item"><i data-feather="shield"></i><span>Secure Payments</span></div>
+      <div class="trust-item"><i data-feather="headphones"></i><span>24/7 Support</span></div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Handpicked for You</span>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Our most loved items, curated just for you.</p>
+      </div>
+      <div class="products-grid" id="featuredGrid"></div>
+      <div class="text-center mt-40">
+        <button class="btn btn-outline" onclick="showPage('shop')">View All Products <i data-feather="arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Strip -->
+  <section class="banner-strip">
+    <div class="container">
+      <div class="banner-content">
+        <div>
+          <h3>Summer Sale — Up to 50% Off</h3>
+          <p>Limited time offer on select categories. Don't miss out.</p>
+        </div>
+        <button class="btn btn-light" onclick="showPage('shop')">Shop Sale</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Browse By</span>
+        <h2 class="section-title">Shop Categories</h2>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Happy Customers</span>
+        <h2 class="section-title">What People Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Absolutely love the quality! Fast shipping and the packaging was beautiful. Will definitely order again."</p>
+          <div class="testimonial-author">
+            <div class="avatar">PK</div>
+            <div><strong>Priya Kapoor</strong><span>Mumbai</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card featured-testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Mens Fashion and Lifestyle has completely changed how I shop online. The curation is incredible — every product feels premium and thoughtfully selected."</p>
+          <div class="testimonial-author">
+            <div class="avatar">RS</div>
+            <div><strong>Rahul Sharma</strong><span>Delhi</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Great range and easy returns. Customer support is very helpful. The watch I bought exceeded my expectations!"</p>
+          <div class="testimonial-author">
+            <div class="avatar">AM</div>
+            <div><strong>Ananya Mehta</strong><span>Bangalore</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section" id="contact">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="newsletter-content">
+          <span class="section-tag">Stay in the Loop</span>
+          <h2>Get Exclusive Offers</h2>
+          <p>Subscribe and be first to know about sales, new arrivals, and special events.</p>
+          <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" placeholder="Enter your email address" required id="newsletterEmail" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+        </div>
+        <div class="newsletter-decoration">
+          <div class="deco-circle c1"></div>
+          <div class="deco-circle c2"></div>
+          <div class="deco-circle c3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&q=80" alt="About Men's Fashion and Lifestyle" />
+        <div class="about-badge">Est. 2020</div>
+      </div>
+      <div class="about-content">
+        <span class="section-tag">Our Story</span>
+        <h2>Redefining Premium Shopping</h2>
+        <p>Men's Fashion and Lifestyle was founded with a simple belief: everyone deserves access to quality products without compromise. We partner with the world's finest brands and artisans to bring you an unmatched selection.</p>
+        <p>From everyday essentials to statement luxury pieces, every item in our catalog is vetted for quality, sustainability, and style.</p>
+        <div class="about-features">
+          <div class="about-feature"><i data-feather="check-circle"></i><span>Authenticity Guaranteed</span></div>
+          <div class="about-feature"><i data-feather="check-circle"></i><span>Ethically Sourced</span></div>
+          <div class="about-feature"><i data-feather="check-circle"></i><span>Quality Vetted</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ====== SHOP PAGE ====== -->
+<div id="page-shop" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>Our Shop</h1>
+      <p>Explore our curated collection of premium products</p>
+    </div>
+  </div>
+  <div class="container shop-layout">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar" id="filtersSidebar">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button class="btn-text" onclick="clearFilters()">Clear All</button>
+      </div>
+
+      <div class="filter-group">
+        <h4>Search</h4>
+        <div class="search-wrap">
+          <i data-feather="search"></i>
+          <input type="text" id="searchInput" placeholder="Search products…" oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div id="categoryFilters" class="filter-options"></div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="0" max="50000" value="50000" oninput="updatePriceLabel(); applyFilters()" />
+          <div class="price-labels">
+            <span>₹0</span>
+            <span id="priceLabel">₹50,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Min Rating</h4>
+        <div class="rating-filters">
+          <label><input type="radio" name="rating" value="0" checked onchange="applyFilters()" /> All</label>
+          <label><input type="radio" name="rating" value="3" onchange="applyFilters()" /> 3★ & above</label>
+          <label><input type="radio" name="rating" value="4" onchange="applyFilters()" /> 4★ & above</label>
+          <label><input type="radio" name="rating" value="4.5" onchange="applyFilters()" /> 4.5★ & above</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products Area -->
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <span id="resultCount">Showing all products</span>
+        <div class="sort-wrap">
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <button class="mobile-filter-btn" onclick="toggleFilters()"><i data-feather="sliders"></i> Filters</button>
+        </div>
+      </div>
+      <div class="products-grid" id="shopGrid"></div>
+      <div id="noResults" class="no-results hidden">
+        <i data-feather="search"></i>
+        <h3>No products found</h3>
+        <p>Try adjusting your filters</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PRODUCT DETAIL PAGE ====== -->
+<div id="page-product" class="page">
+  <div class="container">
+    <button class="btn-back" onclick="goBack()"><i data-feather="arrow-left"></i> Back</button>
+    <div class="product-detail-layout" id="productDetailContent"></div>
+  </div>
+</div>
+
+<!-- ====== CART PAGE ====== -->
+<div id="page-cart" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>Your Cart</h1>
+    </div>
+  </div>
+  <div class="container cart-layout">
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+  </div>
+</div>
+
+<!-- ====== WISHLIST PAGE ====== -->
+<div id="page-wishlist" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>My Wishlist</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="products-grid" id="wishlistGrid"></div>
+    <div id="emptyWishlist" class="empty-state hidden">
+      <i data-feather="heart"></i>
+      <h3>Your wishlist is empty</h3>
+      <p>Save items you love to your wishlist</p>
+      <button class="btn btn-primary" onclick="showPage('shop')">Browse Products</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CHECKOUT PAGE ====== -->
+<div id="page-checkout" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>Checkout</h1>
+    </div>
+  </div>
+  <div class="container checkout-layout">
+    <div class="checkout-form-section">
+      <div class="form-card">
+        <h3>Delivery Details</h3>
+        <form id="checkoutForm" onsubmit="placeOrder(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="firstName" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="lastName" placeholder="Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="checkEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 9876543210" required pattern="[0-9+\s\-]{10,15}" />
+          </div>
+          <div class="form-group">
+            <label>Address *</label>
+            <input type="text" id="address" placeholder="Street address, apartment, etc." required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="city" placeholder="Mumbai" required />
+            </div>
+            <div class="form-group">
+              <label>PIN Code *</label>
+              <input type="text" id="pin" placeholder="400001" required pattern="[0-9]{6}" />
+            </div>
+          </div>
+
+          <h3 style="margin-top:2rem">Payment Method</h3>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod" checked />
+              <div class="payment-card">
+                <i data-feather="truck"></i>
+                <span>Cash on Delivery</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card" />
+              <div class="payment-card">
+                <i data-feather="credit-card"></i>
+                <span>Credit / Debit Card</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="upi" />
+              <div class="payment-card">
+                <i data-feather="smartphone"></i>
+                <span>UPI</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Card Fields (shown conditionally) -->
+          <div id="cardFields" class="card-fields hidden">
+            <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" /></div>
+            <div class="form-row">
+              <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5" /></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3" /></div>
+            </div>
+          </div>
+
+          <div id="upiField" class="card-fields hidden">
+            <div class="form-group"><label>UPI ID</label><input type="text" placeholder="yourname@upi" /></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg mt-20">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="checkout-summary-section" id="checkoutSummary"></div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Men's Fashion and Lifestyle</div>
+        <p>Your destination for premium products. Quality, style, and authenticity — always.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/" class="social-link"><i data-feather="instagram"></i></a>
+          <a href="https://www.twitter.com/" class="social-link"><i data-feather="twitter"></i></a>
+          <a href="https://www.facebook.com/" class="social-link"><i data-feather="facebook"></i></a>
+          <a href="https://www.youtube.com/" class="social-link"><i data-feather="youtube"></i></a>
+          <a href="https://wa.me/9241772041?text=Hi%20Mens%20Fashion" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+          <li><a href="#" onclick="scrollToSection('categories')">Categories</a></li>
+          <li><a href="#" onclick="scrollToSection('about')">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="contact-info">
+          <div><i data-feather="map-pin"></i><span>Knowledge park III, Greater Noida 201310</span></div>
+          <div><i data-feather="phone"></i><span>Call Now</span></div>
+          <div><i data-feather="mail"></i><span>Send Mail</span></div>
+          <div><i data-feather="clock"></i><span>Mon–Sat, 9am–9pm</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Men's Fashion and Lifestyle. Made with ♥ shikha.</p>
+      <div class="footer-payments">
+        <span>Visa</span><span>Mastercard</span><span>UPI</span><span>PayTM</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ====== MODALS ====== -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event, 'loginModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')"><i data-feather="x"></i></button>
+    <div class="modal-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+      <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="loginTab">
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" required /></div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+        <p class="modal-footer-text"><a href="#">Forgot password?</a></p>
+      </form>
+    </div>
+    <div id="signupTab" class="hidden">
+      <form onsubmit="handleSignup(event)">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required /></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Min. 8 characters" required minlength="8" /></div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Quick View Modal -->
+<div class="modal-overlay" id="quickViewModal" onclick="closeModalOutside(event, 'quickViewModal')">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="closeModal('quickViewModal')"><i data-feather="x"></i></button>
+    <div id="quickViewContent"></div>
+  </div>
+</div>
+
+<!-- Order Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal text-center">
+    <div class="success-icon">✓</div>
+    <h2>Order Placed!</h2>
+    <p>Thank you for your order. You'll receive a confirmation shortly.</p>
+    <button class="btn btn-primary" onclick="closeModal('successModal'); showPage('home')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
